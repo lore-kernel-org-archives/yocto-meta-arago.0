@@ -1,34 +1,34 @@
 Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.16045.1797006896903257303
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.96625.1797326661089553100
  for <meta-arago@lists.yoctoproject.org>;
- Fri, 11 Dec 2026 08:34:56 -0800
+ Tue, 15 Dec 2026 01:24:21 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@ti.com header.s=proofpoint-05-2026 header.b=NvOr349P;
- dkim=pass header.i=@ticloud.onmicrosoft.com header.s=selector1-ticloud-onmicrosoft-com header.b=RLSYZPgw;
- spf=pass (domain: ti.com, ip: 148.163.150.75, mailfrom: reatmon@ti.com)
-Received: from pps.filterd (m0380145.ppops.net [127.0.0.1])
-	by m0380145.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BBExRuV3143625;
-	Fri, 11 Dec 2026 10:34:55 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=
-	content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=proofpoint-05-2026; bh=BwJcXTILr5Zru
-	qChQtftN+/07mXP2oVSh8Tx4PeZeQc=; b=NvOr349P5lnEBY5Nz1jypHDEkkph2
-	HmCcGiPaFNmWrViBKhNo5B70wPvIRstmyqv12gujrAFZWGClJWJM9EVZaUwpZaqJ
-	6aOIwGIXDatcfZRUv9ICb6CrLsBxnadNI2DW4ckb6nKFG41ZEHcy/o29I53NBxsF
-	QFxj5C7lozfQ99KM252QdvfcAuOW7fagA0Csh35dQx0XB/I48LYj8BxiR+GXdIOO
-	OKba8+zfG2KJQrPReDdrhN8e2iXGCD3fPGyyCPsNHwouEZOY/tHSwYVnSx7RJX6P
-	y/ZjB6ao+tTtRyOHed4Cpra8qGyUgBTiX51d79vyt7UA4R7gi+Lo6vmDQ==
-Received: from dm1pr04cu001.outbound.protection.outlook.com (mail-centralusazon11010006.outbound.protection.outlook.com [52.101.61.6])
-	by m0380145.ppops.net (PPS) with ESMTPS id 4jgeb7j53d-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 10:34:55 -0600 (CST)
+ dkim=pass header.i=@ti.com header.s=proofpoint-05-2026 header.b=XnMgGvDu;
+ dkim=pass header.i=@ticloud.onmicrosoft.com header.s=selector1-ticloud-onmicrosoft-com header.b=GEgmtPYW;
+ spf=pass (domain: ti.com, ip: 148.163.150.75, mailfrom: p-deshmukh@ti.com)
+Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
+	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BF9GsDY3432243
+	for <meta-arago@lists.yoctoproject.org>; Tue, 15 Dec 2026 03:24:20 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=proofpoint-05-2026; bh=Zb2msIElE/yS3
+	YlA5bCSlchlytT0CneLpQGWyvQapUg=; b=XnMgGvDuAmwNn5Jl4uGePFLy3x4Ri
+	gZudeu+ThmZvKXRhxQJm5o47xLzpC+YYfyb/wTSbD9TYGm1uM7hx1akHHuwnEzqI
+	rVx4cR0YEB4JeA76G+Emv1Y9VqpN4TUVbDiFX3lswifNHYdZJHKPEdmNYw1PZ159
+	kE2w5+2YEUMajS5vd9g1zWGRTY2wg/SHHeLg2VZN+oLTS8LLqDY4avKhcsP29rma
+	g/Cr+xsTC1Z8ypEgRlcJeigYV1QOCpuoi1cS79t/92WxPmpBeGmXtBDrVXwcgN7e
+	bOEAaAGpYZ9B8PGziID7pkEjg7o3oansVwXSxm/FGhQsmSdJhPNvj4voQ==
+Received: from bn8pr05cu002.outbound.protection.outlook.com (mail-eastus2azon11011034.outbound.protection.outlook.com [52.101.57.34])
+	by m0384305.ppops.net (PPS) with ESMTPS id 4jk2sfg1av-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <meta-arago@lists.yoctoproject.org>; Tue, 15 Dec 2026 03:24:20 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=g68L8HdnRgPtG0W7qGCssslgCsCtnQeksJcaD0lLXahDsOmnqvLNzfVMtL89UsoJtWPN1XvKM8RErCfOxI0dpnoBkAvDN069loHgayBlF9G6DO6UFWRVBSVjZ7+WsfMOvT8I6XyYyiMKpxAiaTTE1g4nbXqmjwE3vAvzcgMbqXQs9bDEZlVIqsXmPzv+BZBsSVod7Ef/W91togFTGOntnt+Rf4NlntJ36XlgR7Xp8j2w9Ro0S+PjPoN9vghzXyhjSUeKkgk+dVUr5GVOPCZF34ux+IOagY55lU7fE9g58NuzsXvUqgGj+XUTYKzz6Fc3+TEhyC2LtcArcPLWtfFTQw==
+ b=SQbw35mExYBpn61cWRIIAvHI5rAbs1hc1aVTiByJ0d/G99SzQIGsHTLG56FfATkPxYe+EgBB57MD0yrPRSDPCXipcYZcxSD+7WXc38Jxt+6bmeZ2yuJTW03cKKwUZgMVyJ1R9JucqKKNB8En07sS6NlEhHXyaK7lQe4SnKccvjDKFwE/Fi4fRpmb1eSTVmrhQKomx7m8Zj13bJ4iz44J3W0f5dRHoyLCUMTsfcIfWFwqBk6fWDVjVODhow7zJXrJ3cizM6nnIiWOQtT/voMTIyy1+/osDj6UHYPPN+/97jgFfoU0Y0LvGr7kaXeKFOdIF2yxxod4AM/7Feh6SxgrSw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BwJcXTILr5ZruqChQtftN+/07mXP2oVSh8Tx4PeZeQc=;
- b=jVek0nFbJN+F1v6KAFPIrd6YUaOdSi/XnWDu9AqRF+71ce0hA4y3gWrqiQu5miAgsaMrsLorKBhn9EqlZfYMTfeW+P1t0hxqvLywcH5QoZf4RYr4gtwMC24C3PzlvkARLg0mzEhu0/DLDd5KNgrr59N5lKSdYkjFuHBDRrJ/jJZ7l57tS7kbKU1L0f9qsy8DgHHyw9GQ8WmIRk/CILOzJov6NxRDReXQLs8JI8cA9rpF4To0eUhRXlqNFgw21ilrC9l08eLQ6J9W5LRivHa3se2pnjmilPs7BT1oe4CHnseidy7h9guT7/u/fjG4SIaZzuga5W1dteNhIUqtxP7O7w==
+ bh=Zb2msIElE/yS3YlA5bCSlchlytT0CneLpQGWyvQapUg=;
+ b=tNzFVlumvPJmW+rFDxKmLjxZzFb5E6O/ik0BGenUOfqlV58ChT/jD8V/3csr1xQiAxoSySRU8HzCMuzUs3Mq6qhJE8mm6a/zPSrjctCA9xnuRGgAtzs6kHo6D6kaQH5aAXmMrZwctifY3DFkCL+63oNdJUC7CmjdfsR/i1ATPh8Oc0YrKyga5Zo8EXhk8Rc8bvX1VTj2yli1bQiOsTuMPSZZ5pgArrGu9k5xxlZOf0MP8gWTLXsYAK3UVg9PRi/szMDk5Slqy91mBQ3pPlS3ehqROd3iSmeXhD9dXbKoR9a5ycUqtSulDhoNeNOjjfa0AFueKAxKsI2vybM1HvT7Gw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  198.47.21.195) smtp.rcpttodomain=lists.yoctoproject.org smtp.mailfrom=ti.com;
  dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
@@ -36,18 +36,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=BwJcXTILr5ZruqChQtftN+/07mXP2oVSh8Tx4PeZeQc=;
- b=RLSYZPgw2Uqi5H15u7wZSFtwqJHYUJ2erLJvX2m010/BfoLWOdwQ2JxNCyun0n+f9ZEEo7b8/ibcOM1+v3Vi8CBOVVjldvQqAXpDqO4vxQi5JBCC66ezxpyCurtfNf2cZ4oGAO4ChSUymIbVf46tu0FySlxKDyEWMKb0PcXa9ZI=
-Received: from PH0PR13CA0018.namprd13.prod.outlook.com (2603:10b6:510:343::17)
- by DM6PR10MB4267.namprd10.prod.outlook.com (2603:10b6:5:214::10) with
+ bh=Zb2msIElE/yS3YlA5bCSlchlytT0CneLpQGWyvQapUg=;
+ b=GEgmtPYWlCq9umxB9Oez7m9Fl5jQQvmg1uDJ3jx4oLHQEFPEgbHjzDhWtg1ZBZPs7ZMozvVMpnqoMpQ5KXNaxe/qZEiY7Y9FNB4nZD03DnO1BC6UDCOMgfVuy9VksPqC8XoKitEdWvocfFyS3AEVrUSVRlfyz8yhivvu87qugCM=
+Received: from BN9PR03CA0924.namprd03.prod.outlook.com (2603:10b6:408:107::29)
+ by SJ5PPF77807A52D.namprd10.prod.outlook.com (2603:10b6:a0f:fc02::7a9) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
- 2026 16:34:50 +0000
-Received: from MW2PEPF00014674.namprd04.prod.outlook.com
- (2603:10b6:510:343:cafe::2) by PH0PR13CA0018.outlook.office365.com
- (2603:10b6:510:343::17) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.2 via Frontend Transport; Fri, 11
- Dec 2026 16:34:48 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Tue, 15 Dec
+ 2026 09:24:13 +0000
+Received: from LV8PEPF00000067.namprd03.prod.outlook.com
+ (2603:10b6:408:107:cafe::6c) by BN9PR03CA0924.outlook.office365.com
+ (2603:10b6:408:107::29) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
+ 15 Dec 2026 09:24:13 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 198.47.21.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=ti.com;
@@ -55,402 +55,137 @@ Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
  198.47.21.195 as permitted sender) receiver=protection.outlook.com;
  client-ip=198.47.21.195; helo=flwvzet201.ext.ti.com; pr=C
 Received: from flwvzet201.ext.ti.com (198.47.21.195) by
- MW2PEPF00014674.mail.protection.outlook.com (10.167.249.181) with Microsoft
+ LV8PEPF00000067.mail.protection.outlook.com (10.167.248.39) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 11 Dec 2026 16:34:47 +0000
-Received: from DFLE213.ent.ti.com (10.64.6.71) by flwvzet201.ext.ti.com
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 09:24:12 +0000
+Received: from DFLE210.ent.ti.com (10.64.6.68) by flwvzet201.ext.ti.com
  (10.248.192.32) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Fri, 11 Dec
- 2026 10:33:43 -0600
-Received: from DFLE200.ent.ti.com (10.64.6.58) by DFLE213.ent.ti.com
- (10.64.6.71) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Fri, 11 Dec
- 2026 10:33:43 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DFLE200.ent.ti.com
- (10.64.6.58) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 15 Dec
+ 2026 03:23:32 -0600
+Received: from DFLE212.ent.ti.com (10.64.6.70) by DFLE210.ent.ti.com
+ (10.64.6.68) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 15 Dec
+ 2026 03:23:31 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE212.ent.ti.com
+ (10.64.6.70) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Fri, 11 Dec 2026 10:33:43 -0600
-Received: from grumpy (grumpy.dhcp.ti.com [128.247.81.229])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BBGXhQo2638997;
-	Fri, 11 Dec 2026 10:33:43 -0600
-Received: from reatmon by grumpy with local (Exim 4.97)
-	(envelope-from <reatmon@ti.com>)
-	id 1xc3Z1-0000000466h-1UzN;
-	Fri, 11 Dec 2026 10:33:43 -0600
-From: Ryan Eatmon <reatmon@ti.com>
-To: Praneeth Bajjuri <praneeth@ti.com>,
-        Denys Dmytriyenko
-	<denys@konsulko.com>,
-        <meta-arago@lists.yoctoproject.org>
-Subject: [oe-layersetup][master][PATCH v2] arago-wrynose-12x-*: Prepare for upcoming 13.x LTS
-Date: Fri, 11 Dec 2026 10:33:43 -0600
-Message-ID: <20261211163343.976780-1-reatmon@ti.com>
-X-Mailer: git-send-email 2.43.0
+ Transport; Tue, 15 Dec 2026 03:23:31 -0600
+Received: from pratham-TI.dhcp.ti.com (pratham-ti.dhcp.ti.com [10.24.51.243])
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BF9NTbv2112345;
+	Tue, 15 Dec 2026 03:23:29 -0600
+From: Pratham Deshmukh <p-deshmukh@ti.com>
+To: <meta-arago@lists.yoctoproject.org>
+CC: <denys@ti.com>, <v-singh1@ti.com>, <reatmon@ti.com>, <c-shilwant@ti.com>,
+        <j-sahu@ti.com>, Pratham Deshmukh <p-deshmukh@ti.com>
+Subject: [meta-arago][oe-layersetup][PATCH] processor-sdk-analytics: Rename 12.02.00.07.05 configs to remove horizon tag
+Date: Tue, 15 Dec 2026 14:53:12 +0530
+Message-ID: <20261215092312.3782203-1-p-deshmukh@ti.com>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW2PEPF00014674:EE_|DM6PR10MB4267:EE_
-X-MS-Office365-Filtering-Correlation-Id: 529bdc86-4900-4370-c677-08df57a4ab79
+X-MS-TrafficTypeDiagnostic: LV8PEPF00000067:EE_|SJ5PPF77807A52D:EE_
+X-MS-Office365-Filtering-Correlation-Id: 27fbbac1-aabc-4582-9db3-08df5a8d2e32
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|36860700016|376014|23010399003|82310400026|20052099010|18002099003|261022113327099003|56012099006|261021135927099003|261102123227099003|261021123027099003|261028144727099003|261026140227099003|261022075727099003|261022115727099003|261021121427099003|261021133027099003|261022105027099003|261026130827099003|261021130227099003|261026135527099003|10067099003|261026121527099003|261009223027099003|261009221227099003|6133799003|13003099007|3023799007;
-X-Microsoft-Antispam-Message-Info: L5sRSVlpWR5kgC2dmVNGWHiQlQHRDNxhgMXH9WNzjbwotPGhNlzH0njelBsQwMWo4Gd6vRgGM3t05GNy0EHYZavb3xK7SfS2NJsIs4Cu6u0NQSesTAJ5ZHRhXYNQlNR6yi9xL61oY1tclK8AQumtULyZOu4arTboVgkQ5Fkjz63M9ObmvHgqxGiP68YqMH6DY8a3qQsvGA8dTEYoGsiGAl59YkMsmTEABq/qjTobZu4dINR+UJ8uCLJlcoTXxvyhTUPIFm+IyGJJHe6iVDRzALTJoeREueAxx3BzNUWx4ZqxnTtRYlvhcrgHATjLwFcijoZqmk05AvMzsuum2mQ6HktZ2U4jL/sS0zArEkwNriOdbtlRPT7Pg/4g+Xbh7zhO78OBe+R+/ElrzcUn/mSRlVlWJiBbVYgiZpGZfn/mSLEH1EdJqKmSOsdSE5Nt2BvlNW0uBnlD3Wu97wL2dNZJsSayOURODZG2weVDCFLeHZXF9JaDQmCpgVyi3uq+o1OW1xRYATy4pjqv959gV5YM3+KppJnDQ8LqSFQSqe2o3RiMIiRyBsVpwem1hocjOZimLjAtpBiFdrGlcl/TLg0+MnscX3OWNEmvWgZd/6OO1ZGNeO8kY9iHKpGCOD522dRSBd+De1DgbriOqMwALV8p5Q==
-X-Forefront-Antispam-Report: CIP:198.47.21.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet201.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(376014)(23010399003)(82310400026)(20052099010)(18002099003)(261022113327099003)(56012099006)(261021135927099003)(261102123227099003)(261021123027099003)(261028144727099003)(261026140227099003)(261022075727099003)(261022115727099003)(261021121427099003)(261021133027099003)(261022105027099003)(261026130827099003)(261021130227099003)(261026135527099003)(10067099003)(261026121527099003)(261009223027099003)(261009221227099003)(6133799003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|56012099006|261009223027099003|3023799007|13003099007|18002099003|261022105027099003|261026121527099003|261026135527099003|261026140227099003|261102123227099003|261028144727099003|261022075727099003|261026130827099003|261021121427099003|261021123027099003|261022115727099003|261021135927099003|261022113327099003|261021133027099003|261021130227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: R7LJ4Boh88ycve02LKyK3D3FHovfd89jFnMjnCPmu0m1h87XYgpgaQaBpL5zMcXTb6u2LjgCoqfKb4kSmoNvURma5O1KOptKhXBa2r04ta2kNfHAH7vMrl+yrUY798VB56GZti0eBUDCsPktbVzB35DTSbkOskKJqQCpl2Q6GggbflWar+e1WlDV6TvGNecefYi/UqtAv19y92BK2wjtpEnI2DEGjZ3ahUCDEv2Jc28TMjiqBHXns3RWA5MsLcAan29no3jADAgdRcZ4XdCZlKxvg7dTnkNeFy+1tJQcZtenE2PuZCGrYYL5kifbVIvYuIfV8ubtxOPdoPc3/wzePQoW6/Ez9Hd25/4HpMiTMWG57x9JlWRsK2IGDzcoHIB3ULgdUC/FZYKUPJlW/RZR7FnkqMre1SsnPA3DIwPemUhzqKqod9zh6niERxljLeXeImzV6HqJQgGZx10p3A+gZB4EGxOlGfMXDiWymRD+qScncNp0erjqR6og61o64GAn48eh8lYzab+qElh8909bEGgVLH1L67nZmHM5NaPdq6AkX52FyXE0MwdbgbxzlDEEnOn+F9bPVS43icoSw99TBJYFcuSPS53BYiOzaerOBtA8j0840X0U4Sj4ArOuj3VwKkC1OhuoDJUCxAah5Rmm6clQXt3ygx1sS1388NzDKRw=
+X-Forefront-Antispam-Report: CIP:198.47.21.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet201.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(56012099006)(261009223027099003)(3023799007)(13003099007)(18002099003)(261022105027099003)(261026121527099003)(261026135527099003)(261026140227099003)(261102123227099003)(261028144727099003)(261022075727099003)(261026130827099003)(261021121427099003)(261021123027099003)(261022115727099003)(261021135927099003)(261022113327099003)(261021133027099003)(261021130227099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: b1POYfW5afdjIyKDFNwL3AJHQIaoc1gltmkdCZxu4M4Kxn3EoVV/w9rQ6J0bh2ffrRjPVDBjqL+N2i1XrXP9adjfZmDjiqrTSwv/edToZreccibUxf4eitWGb0CcgKSFocEeSXxWAyH9bNQptriITVJIEN+1FDTnpv97uPnGFpEYekUd/PtCHFRVIejeu33nnP5qlFVV+shsByTI4h38YBMO5SaNXuhg0mQ2dkw8yFrUa0Li5TFyFmBPF/cDOkcPI/3Js5FfsHAOPrXzyAcs1zKM7nr4V9/d+qz3jn3pzI9oLzCKIGbxNPI2OqYI18+hwCsMbL52YxDz26r8OxtPMSt0tSSr8Q+EtiTQ0walXTQ8aXDjbiBs/S2LiDCpCRNysgFOhT1yPQUkha8/EsApM+m9Afzi9sHf9TdZ3a3eKId8IP5VyqtL00gPGANsS82C
-X-Exchange-RoutingPolicyChecked: e99P20nxWTtdGrDtR3izSZtuvkz5DkD0SgXZKch5tDKjCgW4166pe2vxXpylRpFPZz2eKHg/qeNRe/+WlBneAFZVWDUmpySEbOkJ5KchxqM1a7p5T3DyirESjQlj6Fr90jId25ssD2Li9Z6ytt3qmFCASiANWdK0irDBKhop0K4MwZDGvrQRyphHs+wZ9R+bdr04Gzzj86kaK7635h6nfyt2FiAeGGnOuamhxQWF0on11+xXm9Fzqv1W0RWRDmqNYwgGVeYwT+91KFGxMA7n2myZ4FJJv6p4qDEGXd4Avt95dMJHJTZ3wZW2VaGD46Y1uRFVGtinH9iyaJweovjqxA==
+X-MS-Exchange-AntiSpam-MessageData-0: n8bcU+JdnW3DyyZHx6sqFSxu5QEP46MqjReuELTipVpXKOhNR5IveSDC7JuyCpCBVw8y2groQnOKwnTGe3wHsImiytjAQ1SBFYYPh6GMsBNZwisu5hZ2h7T0PmmLtUkMiY5PgfNVX7qXxYteyhdSx5ZfIrDZUVH1flsDsns5F1pXNPwAFExzTF8N2/ZzrGA/4iz8xtbP3LT7m/x6Xd/8Omi4/PDPvJanRaLaIc65ZfO4gncnp6rFDfgn3KvuW7vPDaBGoW5Blt55BmBw5M6p6e3/XqO4o2bhVyTv2QZHuZcncp+RF8ot69t7dihD2T1FKeqmp48+RIm1hXjfSO2RgbXE+TYKQ8Vfit1TAGE22mHV8unk5MD6ZKNW/YvzBkRa5sIBYcNxEJW8TuQDy9kXD7njkyIGp4BsZpjlaD5Qe4XLwzEW5hnbQ7IQ7GKtwNAc
+X-Exchange-RoutingPolicyChecked: XAKgndJjBUa0KmXIKsVsf8ntD7x1/tMjwpQnN+ksB+DOuE7vnfSqpuPFDFVroUfXSg6WV65CN8vq1QEi2cHRO0vyp9rHR3s4RxLbvaPMh5gWv5vmHsqxm0eryuTFLPYiT3R0tM6bAhFD3NoUYKXW3bfBQ2xo5Gn9mI6dFYBKOG1tGq3Om5dKNL54bSmL5OAxJNqvDvnr9a8QvjRyBLkHASP3PG8ieYAkSfBtoJjPSGM/TOXR18dIZ7egmnCFFz7hmW7/8takmpr4ZlA/dF7LAOPm8MXoxIF7ng5vY4O4yxGFFvY35et9Qdopm/eqb1AkS7UBqFyx5lycT0Oz9GmlJA==
 X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 16:34:47.1772
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 09:24:12.0518
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 529bdc86-4900-4370-c677-08df57a4ab79
+X-MS-Exchange-CrossTenant-Network-Message-Id: 27fbbac1-aabc-4582-9db3-08df5a8d2e32
 X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.195];Helo=[flwvzet201.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource: MW2PEPF00014674.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: LV8PEPF00000067.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR10MB4267
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA2NiBTYWx0ZWRfX/TBY7kOj2al1
- yvR0fcKx0s/sc0Gth9WGf00LnICBxu7wgiKv7LBZcQGPrpJQ7uOrhOY46im6oTOcaPiT9ebtHJA
- ABYthIJ4QRQNqmcEXjBrWdtTlmZxkl4RJeTMTya+lsvU9qMwz22GtL6tRgxG7x/OZOtYxKRBGS/
- 5WhygUwq+FDFPCaLQj1ku0Y863+U94WHQWDpQqVvGoWAZN8u5p49pDBtiAfnXgh6vWrI/uKbQaK
- 24mt7ZMtqVPgd1TQqf/poOf3mCCEQFfnHPmSKDFNUbh7yxFxgwWO3slkMpxmWyHXRzkwbqZBBNJ
- CDEa2WMh7sw5YFSfQkzoIwKStSUYrlTJJ2d9eIu8Yqb+S/nh5Fb9NmEi7wX0Qv5I0xGJTODY2HA
- 5xhAYalOf724e8uwJUbGenQe+godhqr2Bq++b0DkVUhIneEf3eA2Rky12OAgPYt4eMgjIUr1lhQ
- 37fkkzEj8peT6867RSw==
-X-Proofpoint-ORIG-GUID: taZJArKg35T6gEkDXKbU40Jkmd_MWCNX
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA2NiBTYWx0ZWRfXy4hnVeIavfVU
- 00ISZr7x2NIWrXihdZEGPsP6QBBianprvduviSLOwGUMjZK9TQFGF7dzY+5CX7Y4IEl4f8f8SV+
- sIU5bzSN2U9tXvyNcXp91oCTH9eFARs=
-X-Proofpoint-GUID: taZJArKg35T6gEkDXKbU40Jkmd_MWCNX
-X-Authority-Analysis: v=2.4 cv=I7Lw19gg c=1 sm=1 tr=0 ts=6b1c262f cx=c_pps
- a=h5F5dVrtafxD4HcxutFXpg==:117 a=tJyPKKxUohctrY4NYmUjkA==:17
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPF77807A52D
+X-Proofpoint-GUID: fLs183qRqPRab3CAczSBFvCghfTmtPyC
+X-Authority-Analysis: v=2.4 cv=YIAKWhGx c=1 sm=1 tr=0 ts=6b210744 cx=c_pps
+ a=W8CcAi5xdRL/7wP9pBfUSA==:117 a=tJyPKKxUohctrY4NYmUjkA==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=AlMIdn_sM9wA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=gO1vWkAQAl3rybz1DQOp:22
- a=iGHA9ds3AAAA:8 a=Q4-j1AaZAAAA:8 a=NEAV23lmAAAA:8 a=WNDY76dxAAAA:8
- a=SSmOFEACAAAA:8 a=sozttTNsAAAA:8 a=_H9BcrMYTXeFxGAj9xAA:9
- a=nM-MV4yxpKKO9kiQg6Ot:22 a=9H3Qd4_ONW2Ztcrla5EB:22 a=HFDSX3BADwN2sFIQuyTb:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=taLDd7a_hP9WKsMzeGRc:22
+ a=SSmOFEACAAAA:8 a=sozttTNsAAAA:8 a=OSp703E7XdJV04eWNC0A:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzNyBTYWx0ZWRfX7oKLTj0a5u0v
+ vA/NtLAOXMZgZ1Sqp7vEuKP5LQ2KJTOtjPk4k4kLy3eNH9qd9S+kxMK4nl99vI3+7BOMxOPnDGM
+ 3hCVLbne1oyQynJAqdGBbaG+ZNaWHH4jr1UoiYYwyc4AlAt+WXfBA0TrBV4MfFrN1g6KZYXaP5Q
+ BEeMr83T+sKlWSdDTtBctK8OzfWGA7O3MZSoAnskF/LoSB6YA6XajAfjaXW15L7VCYC7qNj+uj8
+ TjvD5mYGCXlK9O1mpchv9lM2zIjmUFy6ohHMnx8KqM7I4fSTCFLM9dRQte6x/8bpCT3x8kSK2TP
+ t0aVv8Av99G2tHelyvOMCrzM5VVHQA6sggS+qxdCffltX2IqX/C/r7sxLnILDpbhZKhP6LBMyIR
+ PdrFJqU5gKaSVo4nhnCChyrPpow0cEHZy51KwAao4/8gZFHOFiIGTDwSt8WneEFwTvI9zWjY+X1
+ KVdY2F7O/fNneq8t/Gw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzNyBTYWx0ZWRfXz3mHgHhbnCNc
+ 2Ow44jH3Ggw6/Q43ASdX/yteDgFymM1CzzPUapCr9mipHkwt8+frxcE5VPKlbO8oWD1ioO4t5EF
+ 67Ncgxa7NezV8RyLJ1NR7gJ6q/qJFY0=
+X-Proofpoint-ORIG-GUID: fLs183qRqPRab3CAczSBFvCghfTmtPyC
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-11_01,2025-10-01_01
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 priorityscore=1501 lowpriorityscore=0
- clxscore=1015 impostorscore=0 bulkscore=0 spamscore=0 malwarescore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612110066
+ lowpriorityscore=0 bulkscore=0 phishscore=0 impostorscore=0 suspectscore=0
+ priorityscore=1501 adultscore=0 clxscore=1015 spamscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150037
 List-Id: <meta-arago.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-arago@lists.yoctoproject.org>; Fri, 11 Dec 2026 16:35:01 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-arago/message/17798
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-arago@lists.yoctoproject.org>; Tue, 15 Dec 2026 09:24:28 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-arago/message/17799
 Content-Type: text/plain; charset="utf-8"
 
-Break out the settings for building the previous LTS (12.x) when we start
-a new LTS (13.x).
-
-Signed-off-by: Ryan Eatmon <reatmon@ti.com>
+Signed-off-by: Pratham Deshmukh <p-deshmukh@ti.com>
 ---
-v2: Fix next config.
+ ... => processor-sdk-analytics-12.02.00.07.05-config.conf.json} | 2 +-
+ ...ig.txt => processor-sdk-analytics-12.02.00.07.05-config.txt} | 0
+ ...ig.yml => processor-sdk-analytics-12.02.00.07.05-config.yml} | 0
+ ...ig.xml => processor-sdk-analytics-12.02.00.07.05-config.xml} | 2 +-
+ 4 files changed, 2 insertions(+), 2 deletions(-)
+ rename bitbake-setup/processor-sdk-analytics/{processor-sdk-analytics-horizon-12.02.00.07.05-config.conf.json => processor-sdk-analytics-12.02.00.07.05-config.conf.json} (98%)
+ rename configs/processor-sdk-analytics/{processor-sdk-analytics-horizon-12.02.00.07.05-config.txt => processor-sdk-analytics-12.02.00.07.05-config.txt} (100%)
+ rename kas/processor-sdk-analytics/{processor-sdk-analytics-horizon-12.02.00.07.05-config.yml => processor-sdk-analytics-12.02.00.07.05-config.yml} (100%)
+ rename src/configs/processor-sdk-analytics/{processor-sdk-analytics-horizon-12.02.00.07.05-config.xml => processor-sdk-analytics-12.02.00.07.05-config.xml} (97%)
 
- ....json => arago-wrynose-12x-config.conf.json} |  4 ++--
- ... => arago-wrynose-12x-next-config.conf.json} |  4 ++--
- ...onfig.conf => arago-wrynose-12x-config.conf} |  6 +++---
- .../configs/arago-wrynose-12x-next-config.conf  |  8 ++++++++
- ...-config.txt => arago-wrynose-12x-config.txt} |  4 +++-
- ...ig.txt => arago-wrynose-12x-next-config.txt} | 17 ++++++++++++++---
- ...-config.yml => arago-wrynose-12x-config.yml} |  6 +++++-
- ...ig.yml => arago-wrynose-12x-next-config.yml} | 15 ++++++---------
- ...-config.xml => arago-wrynose-12x-config.xml} |  8 ++++++--
- ...ig.xml => arago-wrynose-12x-next-config.xml} | 16 ++++++++--------
- 10 files changed, 57 insertions(+), 31 deletions(-)
- copy bitbake-setup/{coresdk/coresdk-12.02.00.07-config.conf.json => arago-wrynose-12x-config.conf.json} (96%)
- copy bitbake-setup/{coresdk/coresdk-12.02.00.07-config.conf.json => arago-wrynose-12x-next-config.conf.json} (96%)
- copy conf/fragments/localconf/configs/{arago-scarthgap-10x-config.conf => arago-wrynose-12x-config.conf} (62%)
- create mode 100644 conf/fragments/localconf/configs/arago-wrynose-12x-next-config.conf
- copy configs/{arago-wrynose-config.txt => arago-wrynose-12x-config.txt} (92%)
- copy configs/{arago-wrynose-luks-config.txt => arago-wrynose-12x-next-config.txt} (60%)
- copy kas/{arago-wrynose-config.yml => arago-wrynose-12x-config.yml} (91%)
- copy kas/{arago-wrynose-luks-config.yml => arago-wrynose-12x-next-config.yml} (80%)
- copy src/configs/{arago-wrynose-config.xml => arago-wrynose-12x-config.xml} (93%)
- copy src/configs/{arago-wrynose-luks-config.xml => arago-wrynose-12x-next-config.xml} (83%)
-
-diff --git a/bitbake-setup/coresdk/coresdk-12.02.00.07-config.conf.json b/bitbake-setup/arago-wrynose-12x-config.conf.json
-similarity index 96%
-copy from bitbake-setup/coresdk/coresdk-12.02.00.07-config.conf.json
-copy to bitbake-setup/arago-wrynose-12x-config.conf.json
-index b3de943..1517032 100644
---- a/bitbake-setup/coresdk/coresdk-12.02.00.07-config.conf.json
-+++ b/bitbake-setup/arago-wrynose-12x-config.conf.json
+diff --git a/bitbake-setup/processor-sdk-analytics/processor-sdk-analytics-horizon-12.02.00.07.05-config.conf.json b/bitbake-setup/processor-sdk-analytics/processor-sdk-analytics-12.02.00.07.05-config.conf.json
+similarity index 98%
+rename from bitbake-setup/processor-sdk-analytics/processor-sdk-analytics-horizon-12.02.00.07.05-config.conf.json
+rename to bitbake-setup/processor-sdk-analytics/processor-sdk-analytics-12.02.00.07.05-config.conf.json
+index 0b69e2c..5a02bb9 100644
+--- a/bitbake-setup/processor-sdk-analytics/processor-sdk-analytics-horizon-12.02.00.07.05-config.conf.json
++++ b/bitbake-setup/processor-sdk-analytics/processor-sdk-analytics-12.02.00.07.05-config.conf.json
 @@ -1,6 +1,6 @@
  {
    "version": "1.0",
--  "description": "TI CoreSDK v12.02.00.07",
-+  "description": "Arago reference distribution for wrynose 12.x",
+-  "description": "TI Processor SDK vwrynose-horizon-12.02.00.07.05",
++  "description": "TI Processor SDK vwrynose-12.02.00.07.05",
    "sources": {
      "oe-layersetup": {
        "git-remote": {
-@@ -108,7 +108,7 @@
-         "name": "arago",
-         "description": "TI Arago distro build",
-         "bb-layers": [ "meta-arago/meta-arago-distro","meta-arago/meta-arago-extras","meta-qt6","meta-virtualization","meta-openembedded/meta-networking","meta-openembedded/meta-python","meta-openembedded/meta-oe","meta-openembedded/meta-gnome","meta-openembedded/meta-filesystems","meta-openembedded/meta-multimedia","meta-ti/meta-ti-test","meta-ti/meta-ti-extras","meta-ti/meta-beagle","meta-ti/meta-ti-bsp","meta-arm/meta-arm","meta-arm/meta-arm-toolchain","oe-core/meta","oe-layersetup" ],
--        "oe-fragments": [ "oe-layersetup/localconf/local-arago64-v3" ],
-+        "oe-fragments": [ "oe-layersetup/localconf/local-arago64-v2", "oe-layersetup/localconf/configs/arago-wrynose-12x-config.conf" ],
-         "oe-fragments-one-of": {
-           "machine": {
-             "description": "Available target machines",
-diff --git a/bitbake-setup/coresdk/coresdk-12.02.00.07-config.conf.json b/bitbake-setup/arago-wrynose-12x-next-config.conf.json
-similarity index 96%
-copy from bitbake-setup/coresdk/coresdk-12.02.00.07-config.conf.json
-copy to bitbake-setup/arago-wrynose-12x-next-config.conf.json
-index b3de943..2a33c03 100644
---- a/bitbake-setup/coresdk/coresdk-12.02.00.07-config.conf.json
-+++ b/bitbake-setup/arago-wrynose-12x-next-config.conf.json
+diff --git a/configs/processor-sdk-analytics/processor-sdk-analytics-horizon-12.02.00.07.05-config.txt b/configs/processor-sdk-analytics/processor-sdk-analytics-12.02.00.07.05-config.txt
+similarity index 100%
+rename from configs/processor-sdk-analytics/processor-sdk-analytics-horizon-12.02.00.07.05-config.txt
+rename to configs/processor-sdk-analytics/processor-sdk-analytics-12.02.00.07.05-config.txt
+diff --git a/kas/processor-sdk-analytics/processor-sdk-analytics-horizon-12.02.00.07.05-config.yml b/kas/processor-sdk-analytics/processor-sdk-analytics-12.02.00.07.05-config.yml
+similarity index 100%
+rename from kas/processor-sdk-analytics/processor-sdk-analytics-horizon-12.02.00.07.05-config.yml
+rename to kas/processor-sdk-analytics/processor-sdk-analytics-12.02.00.07.05-config.yml
+diff --git a/src/configs/processor-sdk-analytics/processor-sdk-analytics-horizon-12.02.00.07.05-config.xml b/src/configs/processor-sdk-analytics/processor-sdk-analytics-12.02.00.07.05-config.xml
+similarity index 97%
+rename from src/configs/processor-sdk-analytics/processor-sdk-analytics-horizon-12.02.00.07.05-config.xml
+rename to src/configs/processor-sdk-analytics/processor-sdk-analytics-12.02.00.07.05-config.xml
+index 19e6ca1..fcf4b66 100644
+--- a/src/configs/processor-sdk-analytics/processor-sdk-analytics-horizon-12.02.00.07.05-config.xml
++++ b/src/configs/processor-sdk-analytics/processor-sdk-analytics-12.02.00.07.05-config.xml
 @@ -1,6 +1,6 @@
- {
-   "version": "1.0",
--  "description": "TI CoreSDK v12.02.00.07",
-+  "description": "Arago reference distribution for scarthgap-next (CICD)",
-   "sources": {
-     "oe-layersetup": {
-       "git-remote": {
-@@ -108,7 +108,7 @@
-         "name": "arago",
-         "description": "TI Arago distro build",
-         "bb-layers": [ "meta-arago/meta-arago-distro","meta-arago/meta-arago-extras","meta-qt6","meta-virtualization","meta-openembedded/meta-networking","meta-openembedded/meta-python","meta-openembedded/meta-oe","meta-openembedded/meta-gnome","meta-openembedded/meta-filesystems","meta-openembedded/meta-multimedia","meta-ti/meta-ti-test","meta-ti/meta-ti-extras","meta-ti/meta-beagle","meta-ti/meta-ti-bsp","meta-arm/meta-arm","meta-arm/meta-arm-toolchain","oe-core/meta","oe-layersetup" ],
--        "oe-fragments": [ "oe-layersetup/localconf/local-arago64-v3" ],
-+        "oe-fragments": [ "oe-layersetup/localconf/local-arago64-v2", "oe-layersetup/localconf/configs/arago-wrynose-12x-next-config.conf" ],
-         "oe-fragments-one-of": {
-           "machine": {
-             "description": "Available target machines",
-diff --git a/conf/fragments/localconf/configs/arago-scarthgap-10x-config.conf b/conf/fragments/localconf/configs/arago-wrynose-12x-config.conf
-similarity index 62%
-copy from conf/fragments/localconf/configs/arago-scarthgap-10x-config.conf
-copy to conf/fragments/localconf/configs/arago-wrynose-12x-config.conf
-index 6f4bf47..f53ef0f 100644
---- a/conf/fragments/localconf/configs/arago-scarthgap-10x-config.conf
-+++ b/conf/fragments/localconf/configs/arago-wrynose-12x-config.conf
-@@ -1,4 +1,4 @@
--BB_CONF_FRAGMENT_SUMMARY = "Config specific overrides for arago-scarthgap-10x-config"
--BB_CONF_FRAGMENT_DESCRIPTION = "Config specific overrides for arago-scarthgap-10x-config"
-+BB_CONF_FRAGMENT_SUMMARY = "Config specific overrides for arago-wrynose-12x-config"
-+BB_CONF_FRAGMENT_DESCRIPTION = "Config specific overrides for arago-wrynose-12x-config"
- 
--TI_PREFERRED_BSP = "ti-6_6"
-+TI_PREFERRED_BSP = "ti-6_18"
-diff --git a/conf/fragments/localconf/configs/arago-wrynose-12x-next-config.conf b/conf/fragments/localconf/configs/arago-wrynose-12x-next-config.conf
-new file mode 100644
-index 0000000..119c574
---- /dev/null
-+++ b/conf/fragments/localconf/configs/arago-wrynose-12x-next-config.conf
-@@ -0,0 +1,8 @@
-+BB_CONF_FRAGMENT_SUMMARY = "Config specific overrides for arago-wrynose-12x-next-config"
-+BB_CONF_FRAGMENT_DESCRIPTION = "Config specific overrides for arago-wrynose-12x-next-config"
-+
-+TI_PREFERRED_BSP = "ti-6_18"
-+OVERRIDES:append = ":recipe-${@os.path.basename(d.getVar('FILE'))}"
-+BRANCH:recipe-linux-ti-staging_6.18.bb = "ti-linux-6.18.y-cicd"
-+BRANCH:recipe-linux-ti-staging-rt_6.18.bb = "ti-rt-linux-6.18.y-cicd"
-+BRANCH:recipe-u-boot-ti-staging_2026.01.bb = "ti-u-boot-2026.01-next"
-diff --git a/configs/arago-wrynose-config.txt b/configs/arago-wrynose-12x-config.txt
-similarity index 92%
-copy from configs/arago-wrynose-config.txt
-copy to configs/arago-wrynose-12x-config.txt
-index 7fcb52b..8630680 100644
---- a/configs/arago-wrynose-config.txt
-+++ b/configs/arago-wrynose-12x-config.txt
-@@ -14,5 +14,7 @@ meta-arm,https://git.yoctoproject.org/meta-arm,wrynose,HEAD,layers=meta-arm:meta
- oe-core,https://git.openembedded.org/openembedded-core,wrynose,HEAD,layers=meta
- 
- OECORELAYERCONF=./sample-files/bblayers.conf.sample
--OECORELOCALCONF=./sample-files/local-arago64-v3.conf.sample
-+OECORELOCALCONF=./sample-files/local-arago64-v2.conf.sample
- BITBAKE_INCLUSIVE_VARS=yes
-+
-+LOCALCONF:TI_PREFERRED_BSP = "ti-6_18"
-diff --git a/configs/arago-wrynose-luks-config.txt b/configs/arago-wrynose-12x-next-config.txt
-similarity index 60%
-copy from configs/arago-wrynose-luks-config.txt
-copy to configs/arago-wrynose-12x-next-config.txt
-index 46feae2..598dc0a 100644
---- a/configs/arago-wrynose-luks-config.txt
-+++ b/configs/arago-wrynose-12x-next-config.txt
-@@ -1,12 +1,19 @@
- # This file takes repo entries in the format
- # repo name,repo uri,repo branch,repo commit[,layers=layer1:layer2...:layern]
- 
-+MOTD: NOTE:
-+MOTD: NOTE: This config is reserved for CI/CD testing and requires manual intervention to build
-+MOTD: NOTE:
-+MOTD: NOTE: A few SRCREVs in the recipes might refer to commits on cicd/next branches for their
-+MOTD: NOTE: repos.  These recipes will not build correctly without also a change in your local.conf
-+MOTD: NOTE: to point the recipe to the appropriate cicd/next branch for that recipe.
-+MOTD: NOTE:
-+
- bitbake,https://git.openembedded.org/bitbake,2.18,HEAD
- meta-arago,https://git.yoctoproject.org/meta-arago,wrynose,HEAD,layers=meta-arago-distro:meta-arago-extras
- #meta-flutter,https://github.com/meta-flutter/meta-flutter.git,wrynose,HEAD,layers=.:meta-flutter-apps
- #meta-browser,https://github.com/OSSystems/meta-browser.git,wrynose,e07817d8f8ada5340347c34f1ac6d5ee68eaa5ff,layers=meta-chromium
- #meta-selinux,https://git.yoctoproject.org/meta-selinux,wrynose,HEAD,layers=
--meta-security,https://git.yoctoproject.org/meta-security,wrynose,HEAD,layers=meta-tpm
- meta-qt6,https://code.qt.io/yocto/meta-qt6.git,6.11,HEAD,layers=
- meta-virtualization,https://git.yoctoproject.org/meta-virtualization,wrynose,HEAD,layers=
- meta-openembedded,https://git.openembedded.org/meta-openembedded,wrynose,HEAD,layers=meta-networking:meta-python:meta-oe:meta-gnome:meta-filesystems:meta-multimedia
-@@ -15,7 +22,11 @@ meta-arm,https://git.yoctoproject.org/meta-arm,wrynose,HEAD,layers=meta-arm:meta
- oe-core,https://git.openembedded.org/openembedded-core,wrynose,HEAD,layers=meta
- 
- OECORELAYERCONF=./sample-files/bblayers.conf.sample
--OECORELOCALCONF=./sample-files/local-arago64-v3.conf.sample
-+OECORELOCALCONF=./sample-files/local-arago64-v2.conf.sample
- BITBAKE_INCLUSIVE_VARS=yes
- 
--LOCALCONF:DISTRO_FEATURES:append = " tpm luks"
-+LOCALCONF:TI_PREFERRED_BSP = "ti-6_18"
-+LOCALCONF:OVERRIDES:append = ":recipe-${@os.path.basename(d.getVar('FILE'))}"
-+LOCALCONF:BRANCH:recipe-linux-ti-staging_6.18.bb = "ti-linux-6.18.y-cicd"
-+LOCALCONF:BRANCH:recipe-linux-ti-staging-rt_6.18.bb = "ti-rt-linux-6.18.y-cicd"
-+LOCALCONF:BRANCH:recipe-u-boot-ti-staging_2026.01.bb = "ti-u-boot-2026.01-next"
-diff --git a/kas/arago-wrynose-config.yml b/kas/arago-wrynose-12x-config.yml
-similarity index 91%
-copy from kas/arago-wrynose-config.yml
-copy to kas/arago-wrynose-12x-config.yml
-index 77b0170..0505058 100644
---- a/kas/arago-wrynose-config.yml
-+++ b/kas/arago-wrynose-12x-config.yml
-@@ -3,7 +3,7 @@ header:
-   version: 17
-   includes:
-     - kas/templates/bblayers.conf.yml
--    - kas/templates/local-arago64-v3.conf.yml
-+    - kas/templates/local-arago64-v2.conf.yml
- 
- target: tisdk-default-image
- 
-@@ -69,3 +69,7 @@ repos:
-     path: "sources/oe-core"
-     layers:
-       meta:
-+
-+local_conf_header:
-+  oe-layersetup-local-conf-config-specific: |
-+    TI_PREFERRED_BSP = "ti-6_18"
-diff --git a/kas/arago-wrynose-luks-config.yml b/kas/arago-wrynose-12x-next-config.yml
-similarity index 80%
-copy from kas/arago-wrynose-luks-config.yml
-copy to kas/arago-wrynose-12x-next-config.yml
-index f9c298c..8b6f8f4 100644
---- a/kas/arago-wrynose-luks-config.yml
-+++ b/kas/arago-wrynose-12x-next-config.yml
-@@ -3,7 +3,7 @@ header:
-   version: 17
-   includes:
-     - kas/templates/bblayers.conf.yml
--    - kas/templates/local-arago64-v3.conf.yml
-+    - kas/templates/local-arago64-v2.conf.yml
- 
- target: tisdk-default-image
- 
-@@ -23,13 +23,6 @@ repos:
-       meta-arago-distro:
-       meta-arago-extras:
- 
--  meta-security:
--    url: "https://git.yoctoproject.org/meta-security"
--    branch: "wrynose"
--    path: "sources/meta-security"
--    layers:
--      meta-tpm:
--
-   meta-qt6:
-     url: "https://code.qt.io/yocto/meta-qt6.git"
-     branch: "6.11"
-@@ -79,4 +72,8 @@ repos:
- 
- local_conf_header:
-   oe-layersetup-local-conf-config-specific: |
--    DISTRO_FEATURES:append = " tpm luks"
-+    TI_PREFERRED_BSP = "ti-6_18"
-+    OVERRIDES:append = ":recipe-${@os.path.basename(d.getVar('FILE'))}"
-+    BRANCH:recipe-linux-ti-staging_6.18.bb = "ti-linux-6.18.y-cicd"
-+    BRANCH:recipe-linux-ti-staging-rt_6.18.bb = "ti-rt-linux-6.18.y-cicd"
-+    BRANCH:recipe-u-boot-ti-staging_2026.01.bb = "ti-u-boot-2026.01-next"
-diff --git a/src/configs/arago-wrynose-config.xml b/src/configs/arago-wrynose-12x-config.xml
-similarity index 93%
-copy from src/configs/arago-wrynose-config.xml
-copy to src/configs/arago-wrynose-12x-config.xml
-index 8b07c8e..df6e9f6 100644
---- a/src/configs/arago-wrynose-config.xml
-+++ b/src/configs/arago-wrynose-12x-config.xml
-@@ -1,11 +1,11 @@
  <?xml version='1.0'?>
  <config>
--    <description>Arago reference distribution for wrynose</description>
-+    <description>Arago reference distribution for wrynose 12.x</description>
+-    <description>TI Processor SDK vwrynose-horizon-12.02.00.07.05</description>
++    <description>TI Processor SDK vwrynose-12.02.00.07.05</description>
  
-     <xi:include href='../common/distro_arago.xml' xmlns:xi='http://www.w3.org/2001/XInclude'/>
-     <xi:include href='../common/machines.xml' xmlns:xi='http://www.w3.org/2001/XInclude'/>
-     <xi:include href='../templates/bblayers.conf.xml' xmlns:xi='http://www.w3.org/2001/XInclude'/>
--    <xi:include href='../templates/local-arago64-v3.conf.xml' xmlns:xi='http://www.w3.org/2001/XInclude'/>
-+    <xi:include href='../templates/local-arago64-v2.conf.xml' xmlns:xi='http://www.w3.org/2001/XInclude'/>
- 
-     <bitbake url='https://git.openembedded.org/bitbake' branch='2.18' commit='HEAD'/>
- 
-@@ -67,6 +67,10 @@
-         </repo>
-     </repos>
- 
-+    <local-conf>
-+        <line>TI_PREFERRED_BSP = "ti-6_18"</line>
-+    </local-conf>
-+
-     <tools>
-         <tool type='oe-layersetup'>
-             <var name='BITBAKE_INCLUSIVE_VARS' value='yes'/>
-diff --git a/src/configs/arago-wrynose-luks-config.xml b/src/configs/arago-wrynose-12x-next-config.xml
-similarity index 83%
-copy from src/configs/arago-wrynose-luks-config.xml
-copy to src/configs/arago-wrynose-12x-next-config.xml
-index a9e7149..df93e60 100644
---- a/src/configs/arago-wrynose-luks-config.xml
-+++ b/src/configs/arago-wrynose-12x-next-config.xml
-@@ -1,11 +1,12 @@
- <?xml version='1.0'?>
- <config>
--    <description>Arago reference distribution for wrynose</description>
-+    <description>Arago reference distribution for scarthgap-next (CICD)</description>
- 
-+    <xi:include href='../common/motd_cicd.xml' xmlns:xi='http://www.w3.org/2001/XInclude'/>
-     <xi:include href='../common/distro_arago.xml' xmlns:xi='http://www.w3.org/2001/XInclude'/>
-     <xi:include href='../common/machines.xml' xmlns:xi='http://www.w3.org/2001/XInclude'/>
-     <xi:include href='../templates/bblayers.conf.xml' xmlns:xi='http://www.w3.org/2001/XInclude'/>
--    <xi:include href='../templates/local-arago64-v3.conf.xml' xmlns:xi='http://www.w3.org/2001/XInclude'/>
-+    <xi:include href='../templates/local-arago64-v2.conf.xml' xmlns:xi='http://www.w3.org/2001/XInclude'/>
- 
-     <bitbake url='https://git.openembedded.org/bitbake' branch='2.18' commit='HEAD'/>
- 
-@@ -30,11 +31,6 @@
-         <repo name='meta-selinux' url='https://git.yoctoproject.org/meta-selinux' branch='wrynose' commit='HEAD' disabled='true'>
-             <layers/>
-         </repo>
--        <repo name='meta-security' url='https://git.yoctoproject.org/meta-security' branch='wrynose' commit='HEAD'>
--            <layers>
--                <layer>meta-tpm</layer>
--            </layers>
--        </repo>
-         <repo name='meta-qt6' url='https://code.qt.io/yocto/meta-qt6.git' branch='6.11' commit='HEAD'>
-             <layers/>
-         </repo>
-@@ -73,7 +69,11 @@
-     </repos>
- 
-     <local-conf>
--        <line>DISTRO_FEATURES:append = " tpm luks"</line>
-+        <line>TI_PREFERRED_BSP = "ti-6_18"</line>
-+        <line>OVERRIDES:append = ":recipe-${@os.path.basename(d.getVar('FILE'))}"</line>
-+        <line>BRANCH:recipe-linux-ti-staging_6.18.bb = "ti-linux-6.18.y-cicd"</line>
-+        <line>BRANCH:recipe-linux-ti-staging-rt_6.18.bb = "ti-rt-linux-6.18.y-cicd"</line>
-+        <line>BRANCH:recipe-u-boot-ti-staging_2026.01.bb = "ti-u-boot-2026.01-next"</line>
-     </local-conf>
- 
-     <tools>
+     <xi:include href='../../common/distro_arago.xml' xmlns:xi='http://www.w3.org/2001/XInclude'/>
+     <xi:include href='../../common/machines.xml' xmlns:xi='http://www.w3.org/2001/XInclude'/>
 -- 
-2.43.0
+2.34.1
 
